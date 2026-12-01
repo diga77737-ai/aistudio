@@ -434,7 +434,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:6px;borde
 const $=id=>document.getElementById(id);
 let en=false,me=null;
 async function api(p,o){const r=await fetch(p,Object.assign({headers:{'Content-Type':'application/json'}},o));
-  let j={};try{j=await r.json()}catch(e){} if(!r.ok)throw new Error(j.detail||r.status);return j}
+  let j={};try{j=await r.json()}catch(e){} if(!r.ok){let d=j.detail;if(Array.isArray(d))d=d.map(x=>x.msg||JSON.stringify(x)).join('; ');else if(d&&typeof d==='object')d=JSON.stringify(d);throw new Error(d||('HTTP '+r.status))}return j}
 function show(id){['p-img','p-vid','p-adm'].forEach(x=>$(x).classList.toggle('hide',x!==id));
   [['t-img','p-img'],['t-vid','p-vid'],['t-adm','p-adm']].forEach(([b,p])=>$(b).classList.toggle('ghost',p!==id))}
 $('t-img').onclick=()=>show('p-img');$('t-vid').onclick=()=>show('p-vid');
